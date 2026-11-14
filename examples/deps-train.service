@@ -1,0 +1,11 @@
+[Unit]
+Description=deps-train: one pass over the organisation's open Dependabot pull requests
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# DEPS_TRAIN_ORG and GH_TOKEN live here, mode 600.
+EnvironmentFile=%h/.config/deps-train/env
+ExecStart=%h/.local/bin/deps-train --loop-minutes 20
+TimeoutStartSec=25min

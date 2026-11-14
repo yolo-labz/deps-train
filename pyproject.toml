@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deps-train"
+version = "0.1.0"
+description = "Merge an organisation's safe Dependabot pull requests on a timer, hold the rest with a reason, and log every decision."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Pedro Balbino" }]
+keywords = ["dependabot", "github", "automation", "merge-queue", "dependencies"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Version Control :: Git",
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/yolo-labz/deps-train"
+Issues = "https://github.com/yolo-labz/deps-train/issues"
+
+[project.scripts]
+deps-train = "deps_train:main"
+
+[tool.setuptools]
+py-modules = ["deps_train"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "S"]
+ignore = [
+  "E501",  # long lines live in the fixtures
+  "S101",  # asserts are the self-test
+  "S603",  # gh is run with a list, never through a shell
+  "S607",  # gh is found on PATH by design
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
